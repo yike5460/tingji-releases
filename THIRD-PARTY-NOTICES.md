@@ -41,6 +41,6 @@ AVAudioEngine、Core Audio、Core ML、SwiftUI 和 AppKit 是 macOS 自带的，
 | 本地纪要（可选） | Qwen3.5-9B，用的是 4 位量化的 Q4_K_M 版本 | unsloth 转换的 GGUF 版本：`unsloth/Qwen3.5-9B-GGUF` 里的 `Qwen3.5-9B-Q4_K_M.gguf` | 原模型是 Apache-2.0；转换后的文件按发布方的许可使用 |
 | 麦克风降噪（设置 › 识别 里一个默认关着的实验性开关，打开之后才下载） | LocalVQE，用的是 v1.3；原项目是 localai-org/LocalVQE | FluidInference 转换的 Core ML 版本：`FluidInference/localvqe-coreml` | Apache-2.0 |
 
-切句、识别和说话人的模型在第一次使用时下载，下好之后不联网也能转写。精细识别和本地纪要的模型只在你打开了精细识别、选了本地模型之后才下载；这两样固定用模型仓库里某一个版本的文件，下载时核对文件的校验值，对不上的不用。
+切句、识别和说话人的模型在第一次使用时下载，下好之后不联网也能转写。精细识别和本地纪要的模型只在你打开了精细识别、选了本地模型之后才下载；这两样固定用模型仓库里某一个版本的文件，下载时核对文件的校验值，对不上的不用。`~/Library/Application Support/TingJi/models/sensevoice-small/` 里也可以放置自行微调并编译成 Core ML 的 `SenseVoiceSmall.mlmodelc` 第一遍识别编码器（底模同样出自 FunAudioLLM 发布的 SenseVoiceSmall，按发布方的许可使用；若微调使用了公开中英对话数据集 ASCEND，该数据集由 CAiRE 按 CC-BY-4.0 许可发布）。
 
 用云上的模型写纪要或整理语音输入时，模型由你选的服务商（Anthropic 的 Claude、OpenAI 的 GPT，或者 Amazon Bedrock 上的模型）运行，不下载到这台 Mac 上。
